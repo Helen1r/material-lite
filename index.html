@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Material Lite · 组件演示</title>
+<script src="./material-lite.js"></script>
+<script>ML.init()</script>
+<style>
+  /* ↓↓↓ 仅 Demo 页自身的排版样式，组件库本身不依赖这些 ↓↓↓ */
+  .demo-body{padding-bottom:72px}
+  .demo-hero{padding:20px 16px 8px}
+  .demo-hero h1{font-size:26px;font-weight:500;letter-spacing:0}
+  .demo-hero p{font-size:14px;color:var(--ml-on-surface-variant);margin-top:6px}
+  .demo-sec{margin:20px 16px 0}
+  .demo-sec>h2{font-size:13px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;
+    color:var(--ml-primary);margin:0 0 10px 4px}
+  .demo-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .demo-code{background:var(--ml-surface-variant);border-radius:var(--ml-radius-sm);
+    padding:10px 12px;margin:10px 0 0;font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:12px;line-height:1.6;color:var(--ml-on-surface-variant);overflow-x:auto;
+    white-space:pre;-webkit-overflow-scrolling:touch}
+  .demo-foot{text-align:center;font-size:12px;color:var(--ml-on-surface-variant);
+    padding:28px 16px 12px;line-height:1.8}
+  .demo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+  .demo-glyph{aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+    border-radius:var(--ml-radius-sm);background:var(--ml-surface-variant);
+    color:var(--ml-on-surface-variant);cursor:pointer;transition:all .2s}
+  .demo-glyph:active{transform:scale(.9);background:var(--ml-primary-container);color:var(--ml-primary)}
+  .demo-slider-box{padding:0 4px}
+  .demo-inline{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  /* 不确定进度：库本身只提供确定百分比，这里是 Demo 自补的循环动画 */
+  @keyframes demoIndet{0%{left:-40%}100%{left:100%}}
+  .ml-progress-indeterminate{position:relative;width:40%!important;animation:demoIndet 1.1s linear infinite}
+</style>
+</head>
+<body class="demo-body">
+
+<!-- ══════════ 顶部应用栏 ══════════ -->
+<div id="appbar"></div>
+
+<div class="demo-hero">
+  <h1>Material Lite</h1>
+  <p>18 个组件 · 44 个 SVG 图标 · 单文件 · 零依赖 · 完全离线<br>点任意组件即可看交互效果，页面下方附调用代码</p>
+</div>
+
+<!-- ══════════ 通知横幅 ══════════ -->
+<div class="demo-sec">
+  <h2>Banner 通知横幅</h2>
+  <div id="banners"></div>
+  <div class="demo-row" style="margin-top:10px">
+    <button class="ml-btn ml-btn-outlined ml-btn-sm" onclick="ML.snackbar('横幅只是静态展示，Snackbar 才是真弹的')">试试 Snackbar →</button>
+  </div>
+</div>
+
+<!-- ══════════ 按钮 ══════════ -->
+<div class="demo-sec">
+  <h2>Button 按钮</h2>
+  <div class="demo-row" id="btn-row"></div>
+  <div class="demo-code">ML.button('确定', {variant:'filled', icon:'check', onclick:"ML.snackbar('点了 filled')"})
+ML.button('取消', {variant:'outlined'})
+ML.button('文字按钮', {variant:'text'})
+ML.button('次要操作', {variant:'tonal'})
+ML.button('删除', {variant:'danger', icon:'delete'})
+ML.button('整行按钮', {block:true, icon:'download'})
+ML.button('小号', {size:'sm'})  ML.button('大号', {size:'lg'})</div>
+</div>
+
+<!-- ══════════ 图标 ══════════ -->
+<div class="demo-sec">
+  <h2>Icon 图标（点一下看名字）</h2>
+  <div class="demo-grid" id="icon-grid"></div>
+  <div class="demo-code">ML.icon('home')          // 24px
+ML.icon('settings','sm')  // 18px
+ML.icon('star','lg')      // 32px
+ML.icon('person','xl')    // 48px
+
+// 全部 44 个名称：home search favorite favorite_border person settings add close
+// check delete edit share refresh copy download upload camera photo music play
+// pause notifications info warning error folder file menu more_vert arrow_back
+// arrow_forward chevron_left chevron_right visibility lock logout calendar
+// location phone email shopping_cart star star_border build</div>
+</div>
+
+<!-- ══════════ 输入框 ══════════ -->
+<div class="demo-sec">
+  <h2>TextField 输入框</h2>
+  <div id="fields"></div>
+  <div class="demo-code">ML.textField('用户名')
+ML.textField('密码', {type:'password'})
+ML.textField('带默认值', {value:'material-lite'})
+ML.textField('出错了', {error:'至少输入 6 个字符'})
+ML.textField('邮箱', {type:'email'})</div>
+</div>
+
+<!-- ══════════ 选择控件 ══════════ -->
+<div class="demo-sec">
+  <h2>Switch / Checkbox / Radio</h2>
+  <div class="ml-card">
+    <div id="switches"></div>
+    <hr style="border:none;border-top:1px solid var(--ml-surface-variant);margin:12px 0">
+    <div id="checkboxes"></div>
+    <hr style="border:none;border-top:1px solid var(--ml-surface-variant);margin:12px 0">
+    <div style="font-size:13px;color:var(--ml-on-surface-variant);margin-bottom:4px">Radio 单组互斥</div>
+    <div id="radios"></div>
+  </div>
+  <div class="demo-code">ML.toggle('Wi-Fi', true, {icon:'settings'})
+ML.toggle('勿扰模式', false)
+ML.checkbox('我已阅读协议', true)
+ML.checkbox('接收推送')
+ML.radio('按月', true,  'plan')
+ML.radio('按年', false, 'plan')
+ML.radio('终身', false, 'plan')</div>
+</div>
+
+<!-- ══════════ 滑块 ══════════ -->
+<div class="demo-sec">
+  <h2>Slider 滑块</h2>
+  <div class="ml-card demo-slider-box">
+    <div id="sliders"></div>
+  </div>
+  <div class="demo-code">ML.slider('音量', 70)
+ML.slider('亮度', 40, {min:0, max:100})
+ML.slider('字号', 16, {min:12, max:32})</div>
+</div>
+
+<!-- ══════════ Chip ══════════ -->
+<div class="demo-sec">
+  <h2>Chip 标签 / 筛选</h2>
+  <div class="demo-row" id="chips"></div>
+  <div class="demo-code">ML.chip('全部', {active:true, onclick:"pickChip(this)"})
+ML.chip('已填充', {filled:true, icon:'check'})
+ML.chip('带图标', {icon:'star'})</div>
+</div>
+
+<!-- ══════════ 进度 ══════════ -->
+<div class="demo-sec">
+  <h2>Progress / Spinner</h2>
+  <div class="ml-card">
+    <div style="font-size:13px;margin-bottom:6px">不确定进度（循环）</div>
+    <div class="ml-progress"><div class="ml-progress-bar ml-progress-indeterminate"></div></div>
+    <div style="font-size:13px;margin:16px 0 6px">确定进度 65%</div>
+    <div id="prog"></div>
+    <div style="font-size:13px;margin:16px 0 6px">加载圈</div>
+    <div class="demo-inline">
+      <span class="ml-spinner"></span><span style="font-size:14px">正在同步…</span>
+      <span class="ml-spinner" style="width:32px;height:32px;border-width:3px"></span>
+    </div>
+    <div class="demo-row" style="margin-top:14px">
+      <button class="ml-btn ml-btn-tonal ml-btn-sm" onclick="runProgress()">跑一次进度条</button>
+    </div>
+  </div>
+  <div class="demo-code">ML.progress(65)   // 静态百分比
+ML.spinner()      // 加载圈
+
+// 不确定进度直接用 class：
+// &lt;div class="ml-progress"&gt;&lt;div class="ml-progress-bar ml-progress-indeterminate"&gt;&lt;/div&gt;&lt;/div&gt;</div>
+</div>
+
+<!-- ══════════ 列表 ══════════ -->
+<div class="demo-sec">
+  <h2>List 列表</h2>
+  <div class="ml-card" style="padding:4px 8px" id="list"></div>
+  <div class="demo-code">ML.listItem('person','个人资料','修改头像、昵称与签名',{onclick:"ML.snackbar('打开个人资料')"})
+ML.listItem('lock','隐私与安全','密码、两步验证')
+ML.listItem('notifications','通知','推送、免打扰时段')
+ML.listItem('logout','退出登录','')</div>
+</div>
+
+<!-- ══════════ 卡片 ══════════ -->
+<div class="demo-sec">
+  <h2>Card 卡片</h2>
+  <div id="cards"></div>
+  <div class="demo-code">ML.card('标题','一行描述文字',{icon:'star'})
+ML.card('带操作','卡片底部可放任意按钮',{icon:'folder',actions:'&lt;button class="ml-btn ml-btn-text ml-btn-sm"&gt;详情&lt;/button&gt;'})
+ML.card('',ML.badge(ML.icon('email'),3))   // 角标套任意内容</div>
+</div>
+
+<!-- ══════════ Tabs ══════════ -->
+<div class="demo-sec">
+  <h2>Tabs 标签页</h2>
+  <div class="ml-card" style="padding:0;overflow:hidden">
+    <div id="tabs"></div>
+    <div id="tab-panels" style="padding:16px;font-size:14px;color:var(--ml-on-surface-variant)">
+      这是「推荐」页的内容。切换标签只会换高亮，内容切换需要你自己监听。
+    </div>
+  </div>
+  <div class="demo-code">ML.tabs(['推荐','热门','收藏','关于'], 0)
+
+// 拿到点击：给每个 tab 自己挂 onclick，或读 .ml-tab.active 的 index</div>
+</div>
+
+<!-- ══════════ Badge / Tooltip ══════════ -->
+<div class="demo-sec">
+  <h2>Badge 角标 / Tooltip 提示</h2>
+  <div class="demo-row" style="padding:8px 4px">
+    <div id="badges"></div>
+    <span style="width:16px"></span>
+    <span class="ml-tooltip-wrap"><span class="ml-tooltip">长按可复制</span>
+      <button class="ml-btn ml-btn-outlined ml-btn-sm">鼠标移上来试试</button></span>
+  </div>
+  <div class="demo-code">ML.badge(ML.icon('email'), 3)   // 数字角标
+ML.badge(ML.icon('notifications'))  // 小红点
+ML.tooltip('长按可复制', '&lt;button&gt;…&lt;/button&gt;')</div>
+</div>
+
+<!-- ══════════ Dialog / Snackbar ══════════ -->
+<div class="demo-sec">
+  <h2>Dialog / Snackbar / FAB</h2>
+  <div class="demo-row">
+    <button class="ml-btn ml-btn-filled" onclick="demoDialog.show()">打开对话框</button>
+    <button class="ml-btn ml-btn-outlined" onclick="ML.snackbar('已保存到本地 ✓')">弹 Snackbar</button>
+  </div>
+  <div class="demo-code">var d = ML.dialog('删除这条记录？','删除后不可恢复，确定继续吗？',
+  '&lt;button class="ml-btn ml-btn-text" onclick="demoDialog.hide()"&gt;取消&lt;/button&gt;' +
+  '&lt;button class="ml-btn ml-btn-danger" onclick="demoDialog.hide();ML.snackbar(\'已删除\')"&gt;删除&lt;/button&gt;');
+document.body.insertAdjacentHTML('beforeend', d.html);
+d.show();   // d.hide()
+
+ML.snackbar('已保存到本地')                    // 3 秒自动消失
+ML.fab('add',{primary:true,onclick:"…"})      // 悬浮按钮，fixed 定位</div>
+</div>
+
+<div class="demo-foot">
+  Material Lite v2.0.0 · MIT License<br>
+  <a href="https://github.com/Helen1r/material-lite" style="color:var(--ml-primary)">github.com/Helen1r/material-lite</a><br>
+  Material Design is a trademark of Google LLC. 本项目与 Google 无隶属或背书关系。
+</div>
+
+<!-- ══════════ FAB ══════════ -->
+<div id="fab-slot"></div>
+
+<script>
+/* ══════════ 组装演示内容 ══════════ */
+
+// 顶栏
+document.getElementById('appbar').innerHTML = ML.appBar('Material Lite', {
+  back: true,
+  backAction: "ML.snackbar('这里本来会返回上一页')",
+  actions: [
+    {icon: 'search',       action: "ML.snackbar('打开搜索')"},
+    {icon: 'more_vert',    action: "ML.snackbar('更多菜单')"}
+  ]
+});
+
+// 横幅
+document.getElementById('banners').innerHTML =
+  ML.banner('info',    '这个库只有一个 JS 文件，断网也能正常渲染。', 'info') +
+  ML.banner('success', '字体走 Google Sans → Roboto → Noto Sans SC 逐级回退。', 'check') +
+  ML.banner('error',   '别引任何 CDN 链接，否则打包成 APK 后会白屏。', 'error');
+
+// 按钮全家桶
+document.getElementById('btn-row').innerHTML =
+  ML.button('确定',   {variant:'filled',   icon:'check',   onclick:"ML.snackbar('filled 点击')"}) +
+  ML.button('取消',   {variant:'outlined', onclick:"ML.snackbar('outlined 点击')"}) +
+  ML.button('文字',   {variant:'text',     onclick:"ML.snackbar('text 点击')"}) +
+  ML.button('次要',   {variant:'tonal',    icon:'star'}) +
+  ML.button('删除',   {variant:'danger',   icon:'delete',  onclick:"ML.snackbar('danger 点击')"}) +
+  ML.button('整行按钮', {block:true, icon:'download', onclick:"ML.snackbar('block 按钮')"}) +
+  ML.button('小号', {size:'sm'}) + ML.button('大号', {size:'lg'}) +
+
+// 图标墙
+var ICON_NAMES = ['home','search','favorite','favorite_border','person','settings','add','close',
+'check','delete','edit','share','refresh','copy','download','upload','camera','photo','music','play',
+'pause','notifications','info','warning','error','folder','file','menu','more_vert','arrow_back',
+'arrow_forward','chevron_left','chevron_right','visibility','lock','logout','calendar','location',
+'phone','email','shopping_cart','star','star_border','build'];
+document.getElementById('icon-grid').innerHTML = ICON_NAMES.map(function(n){
+  return '<div class="demo-glyph" title="'+n+'" onclick="ML.snackbar(\''+n+'\')">'+ML.icon(n)+'</div>';
+}).join('');
+
+// 输入框
+document.getElementById('fields').innerHTML =
+  ML.textField('用户名') +
+  ML.textField('密码', {type:'password'}) +
+  ML.textField('带默认值', {value:'material-lite'}) +
+  ML.textField('出错了', {error:'至少输入 6 个字符'}) +
+  ML.textField('邮箱', {type:'email'});
+
+// 开关 / 复选 / 单选
+document.getElementById('switches').innerHTML =
+  ML.toggle('Wi-Fi', true, {icon:'settings'}) +
+  ML.toggle('蓝牙', false) +
+  ML.toggle('勿扰模式', true, {icon:'notifications'});
+document.getElementById('checkboxes').innerHTML =
+  ML.checkbox('我已阅读并同意用户协议', true) +
+  ML.checkbox('开机自启动') +
+  ML.checkbox('每天收到推送提醒', true);
+document.getElementById('radios').innerHTML =
+  ML.radio('按月付费',  true,  'plan') +
+  ML.radio('按年付费',  false, 'plan') +
+  ML.radio('一次性买断', false, 'plan');
+
+// 滑块
+document.getElementById('sliders').innerHTML =
+  ML.slider('音量', 70) + ML.slider('亮度', 40) + ML.slider('字号', 16, {min:12, max:32});
+
+// Chip
+document.getElementById('chips').innerHTML =
+  ML.chip('全部',   {active:true, onclick:"pickChip(this)"}) +
+  ML.chip('进行中', {onclick:"pickChip(this)"}) +
+  ML.chip('已完成', {onclick:"pickChip(this)"}) +
+  ML.chip('已归档', {onclick:"pickChip(this)"}) +
+  ML.chip('已填充', {filled:true, icon:'check', onclick:"pickChip(this)"}) +
+  ML.chip('带图标', {icon:'star', onclick:"pickChip(this)"});
+
+// 进度
+document.getElementById('prog').innerHTML = ML.progress(65);
+
+// 列表
+document.getElementById('list').innerHTML =
+  ML.listItem('person',        '个人资料',   '修改头像、昵称与签名', {onclick:"ML.snackbar('打开个人资料')"}) +
+  ML.listItem('lock',          '隐私与安全', '密码、两步验证',       {onclick:"ML.snackbar('打开隐私设置')"}) +
+  ML.listItem('notifications', '通知',       '推送、免打扰时段',     {onclick:"ML.snackbar('打开通知设置')"}) +
+  ML.listItem('logout',        '退出登录',   '',                     {onclick:"ML.snackbar('已退出')"});
+
+// 卡片
+document.getElementById('cards').innerHTML =
+  ML.card('基础卡片', '只有标题和一行描述，最常用形态。', {icon:'star'}) +
+  ML.card('带操作卡片', '底部 actions 可以塞任意按钮。', {
+    icon:'folder',
+    actions:'<button class="ml-btn ml-btn-text ml-btn-sm" onclick="ML.snackbar(\'查看详情\')">详情</button>' +
+            '<button class="ml-btn ml-btn-text ml-btn-sm" onclick="ML.snackbar(\'已分享\')">分享</button>'
+  }) +
+  ML.card('带角标的卡片', '把任意内容交给 ML.badge 就能挂小红点。',
+    {icon:'email', actions: ML.badge(ML.icon('notifications'), 5)});
+
+// Tabs
+document.getElementById('tabs').innerHTML = ML.tabs(['推荐','热门','收藏','关于'], 0);
+
+// Badge
+document.getElementById('badges').innerHTML =
+  ML.badge(ML.icon('email'), 3) + ML.badge(ML.icon('shopping_cart'), 12) +
+  ML.badge(ML.icon('notifications')) + ML.badge(ML.icon('person'));
+
+// FAB（第一个演示用，第二个跳顶）
+document.getElementById('fab-slot').innerHTML =
+  ML.fab('arrow_forward', {onclick:"ML.snackbar('FAB 默认在右下角，点这里只是演示')"});
+
+// Dialog（预建一个，避免每次点击都新建节点）
+var demoDialog = ML.dialog('删除这条记录？', '删除后不可恢复，确定继续吗？',
+  '<button class="ml-btn ml-btn-text" onclick="demoDialog.hide()">取消</button>' +
+  '<button class="ml-btn ml-btn-danger" onclick="demoDialog.hide();ML.snackbar(\'已删除\')">删除</button>');
+document.body.insertAdjacentHTML('beforeend', demoDialog.html);
+
+/* ══════════ 交互逻辑 ══════════ */
+
+// Chip 单选高亮
+function pickChip(el){
+  var box = el.parentNode;
+  box.querySelectorAll('.ml-chip').forEach(function(c){ c.classList.remove('active') });
+  el.classList.add('active');
+  ML.snackbar('已筛选：' + el.textContent.trim());
+}
+
+// 进度条跑一次
+function runProgress(){
+  var bar = document.querySelector('#prog .ml-progress-bar');
+  var i = 0;
+  clearInterval(window._pt);
+  bar.style.width = '0%';
+  window._pt = setInterval(function(){
+    i += 4;
+    bar.style.width = i + '%';
+    if(i >= 100){ clearInterval(window._pt); ML.snackbar('同步完成 ✓') }
+  }, 60);
+}
+
+// Tabs 切换 + 内容联动
+var TAB_TEXT = [
+  '这是「推荐」页的内容。切换标签只会换高亮，内容切换需要你自己监听。',
+  '「热门」页：过去 24 小时被打开最多的 20 条记录。',
+  '「收藏」页：你 star 过的条目都在这里，目前是空的。',
+  '「关于」页：Material Lite v0.1.0，MIT License，作者 Helen1r。'
+];
+document.getElementById('tabs').addEventListener('click', function(e){
+  var btn = e.target.closest('.ml-tab');
+  if(!btn) return;
+  var idx = [].indexOf.call(this.querySelectorAll('.ml-tab'), btn);
+  document.getElementById('tab-panels').textContent = TAB_TEXT[idx];
+});
+
+// 返回顶部（顺手验证 FAB 定位不遮挡）
+window.addEventListener('scroll', function(){
+  document.getElementById('fab-slot').style.display = window.scrollY > 400 ? 'none' : '';
+});
+</script>
+
+</body>
+</html>
